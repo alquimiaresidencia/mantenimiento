@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist de mantenimiento · Alquimia</title>
+<meta name="claude:search" content="Checklist de mantenimiento por habitación para una residencia, para celular y computadora. Se toca cada habitación en el plano del piso y se marca cada cosa como Bien, Revisar, Roto o No aplica: luces, enchufes, canillas, inodoro, puertas, ventanas, humedad, muebles y más. Lo que está roto pasa a una lista de arreglos con prioridad y estado (pendiente, en proceso, resuelto), con resumen para WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf6ee,#16140f);--card:light-dark(#fff,#211e17);--ink:light-dark(#2b2620,#efe8da);--mute:light-dark(#7a6f60,#a99d89);--line:light-dark(#e6dccb,#3a352b);--gold:#c9a96e;--goldd:light-dark(#8a6d38,#dcc08a);--ok:light-dark(#3f7d4e,#7cc48d);--okb:light-dark(#e3f1e6,#1f3325);--warn:light-dark(#a36a12,#e7b45c);--warnb:light-dark(#fbefd6,#3a2e17);--bad:light-dark(#b23b2e,#f08a7c);--badb:light-dark(#f8e0dc,#3d201c);--idle:light-dark(#efe9de,#2b271f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:#2b2620;color:#f5efe3;padding:18px 0 0}
+header .top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(30px,6vw,44px);color:#f5efe3}
+header h1 span{color:var(--gold)}
+header .sub{color:#cbbfa9;font-size:15px;margin-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta label{display:grid;font-size:13px;color:#cbbfa9;gap:2px}
+.meta input{background:#3a342b;border:1px solid #5a5145;border-radius:10px;min-height:44px;padding:0 10px;font-size:16px;color:#f5efe3}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:16px 0 14px}
+.kpis div{background:#3a342b;border-radius:12px;padding:8px 12px}
+.kpis b{display:block;font-family:"Cormorant Garamond",serif;font-size:32px;line-height:1;color:var(--k)}
+.kpis span{font-size:13px;color:#cbbfa9}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{border:0;border-radius:10px 10px 0 0;background:transparent;color:#cbbfa9;flex:none;padding:0 16px}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+</style>
+<div id="app" hidden>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Alquimia <span>·</span> Mantenimiento</h1><div class="links"><button id="salir">Salir</button></div><div class="sub">Revisión por habitación: qué anda, qué hay que revisar y qué está roto</div></div>
+   <div class="meta">
+    <label>Fecha de la revisión<input type="date" id="fecha"></label>
+    <label>Usuario<input id="resp" readonly></label>
+   </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+ </div>
+</header>
+
+<style>
+main{padding:18px 0 60px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin:4px 0 12px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.floor{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.floor{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.plan svg{display:block;width:100%;height:auto}
+.plan .rm{cursor:pointer}
+.plan .rm rect.d{stroke:var(--ink);stroke-width:.06}
+.plan .rm:hover rect.d,.plan .rm:focus rect.d{stroke:var(--gold);stroke-width:.14}
+.plan text{font-family:Jost,sans-serif;fill:var(--ink)}
+.plan .cap{font-size:13px;color:var(--mute);padding:6px 4px 0}
+.cards{display:grid;gap:8px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;min-height:64px;width:100%}
+.card .n{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;line-height:1}
+.card .t{font-size:14px;color:var(--mute)}
+.card .t strong{color:var(--ink);font-weight:500;display:block;font-size:15px}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--cb);color:var(--c);font-weight:500;white-space:nowrap}
+.sec h2{font-size:30px;margin:4px 0 10px}
+.sec h3{font-size:22px;margin:18px 0 8px}
+.note{font-size:14px;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.opts button{min-height:40px}
+.opts button[aria-pressed=true]{background:var(--gold);color:#2b2620;border-color:var(--gold);font-weight:600}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;font-size:15px}
+.tbl th{font-weight:500;color:var(--mute);font-size:14px}
+.tbl select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 6px;font-size:15px}
+.tag{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.row a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#25d366;color:#0b2e18;font-weight:600;text-decoration:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+pre.res{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 Jost,sans-serif}
+</style>
+<main class="wrap" id="main"></main>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(720px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 0 0 auto;border-left:1px solid var(--line)}
+dialog::backdrop{background:rgba(20,16,10,.5)}
+.dh{position:sticky;top:0;z-index:2;background:#2b2620;color:#f5efe3;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.dh h2{font-size:30px;flex:1;color:#f5efe3}
+.dh small{display:block;font-family:Jost,sans-serif;font-size:14px;font-weight:400;color:#cbbfa9}
+.dh button{background:#3a342b;border-color:#5a5145;color:#f5efe3}
+.db{padding:6px 16px 120px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 10px;margin-top:14px}
+.grp h3{font-size:22px;margin:10px 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.grp h3 button{font-family:Jost,sans-serif;font-size:14px;font-weight:500;min-height:36px}
+.it{border-top:1px solid var(--line);padding:5px 0}
+.it:first-of-type{border-top:0}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,46px);gap:4px;align-items:center}
+.seg button{padding:0;font-weight:600;min-height:42px}
+.seg button[aria-pressed=true][data-v=B]{background:var(--okb);color:var(--ok);border-color:var(--ok)}
+.seg button[aria-pressed=true][data-v=R]{background:var(--warnb);color:var(--warn);border-color:var(--warn)}
+.seg button[aria-pressed=true][data-v=X]{background:var(--badb);color:var(--bad);border-color:var(--bad)}
+.seg button[aria-pressed=true][data-v="-"]{background:var(--idle);border-color:var(--mute)}
+.prev{font-size:13px;color:var(--warn)}
+.det{background:var(--warnb);border-radius:10px;padding:8px 10px;margin-top:6px}
+.det.x{background:var(--badb)}
+.det input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 10px;font-size:16px}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;font-size:16px}
+.df{position:fixed;bottom:0;right:0;width:min(720px,100vw);display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.df button{flex:1}
+.primary{background:var(--gold);border-color:var(--gold);color:#2b2620;font-weight:600}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b2620;color:#f5efe3;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.toast.v{opacity:1}
+</style>
+<dialog id="dlg" aria-labelledby="dtitle">
+ <div class="dh"><h2 id="dtitle"></h2><button id="cerrar" aria-label="Cerrar">Cerrar</button></div>
+ <div class="db" id="dbody"></div>
+ <div class="df"><button id="cancelar">Cancelar</button><button class="primary" id="guardar">Guardar revisión</button></div>
+</dialog>
+</div>
+
+<style>
+#login{max-width:420px;margin:40px auto;padding:0 16px}
+#login .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+#login h2{font-size:30px;margin-bottom:6px}
+#login label{display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--mute)}
+#login input{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
+#login button{width:100%;margin-top:16px}
+#lmsg{margin-top:12px;font-size:15px;color:var(--bad)}
+#lmsg.ok{color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}
+.links a{color:var(--gold)}
+.links button{min-height:32px;background:transparent;border-color:#5a5145;color:#cbbfa9;font-size:14px}
+#app[hidden],#login[hidden]{display:none}
+</style>
+<section id="login" hidden>
+ <div class="box">
+  <h2>Entrar</h2>
+  <p class="note" style="margin:0">Acceso del personal de mantenimiento de Alquimia.</p>
+  <form id="lform">
+   <label>Correo<input id="lmail" type="email" autocomplete="username" required></label>
+   <label>Contraseña<input id="lpass" type="password" autocomplete="current-password" required></label>
+   <button class="primary" id="lbtn">Entrar</button>
+  </form>
+  <div id="lmsg" class="ok" role="status"></div>
+ </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+/* ---------- Edificio (plano conforme a obra y planilla de locales) ---------- */
+const HABS=[
+ {n:'02',tipo:'Doble',camas:2,m2:'18,90',bano:'03'},
+ {n:'04',tipo:'Individual',camas:1,m2:'15,30',bano:'05'},
+ {n:'06',tipo:'Individual',camas:1,m2:'15,03',bano:'07'},
+ {n:'08',tipo:'Doble',camas:2,m2:'27,41',bano:'09'},
+ {n:'10',tipo:'Individual',camas:1,m2:'12,55',bano:'11'},
+ {n:'12',tipo:'Doble',camas:2,m2:'18,60',bano:'13/14'}];
+const PISOS=[1,2,3];
+const COMUNES=[
+ {id:'PB-REC',nom:'Recepción',lugar:'Planta baja'},
+ {id:'PB-COM',nom:'Comedor (ex restaurante)',lugar:'Planta baja'},
+ {id:'PB-SER',nom:'Servicio PB',lugar:'Planta baja'},
+ {id:'PB-ACC',nom:'Puerta de entrada y vereda',lugar:'Planta baja'},
+ {id:'P1-PAS',nom:'Pasillo y hall 1° piso',lugar:'1° piso'},
+ {id:'P2-PAS',nom:'Pasillo y hall 2° piso',lugar:'2° piso'},
+ {id:'P3-PAS',nom:'Pasillo y hall 3° piso',lugar:'3° piso'},
+ {id:'GS',nom:'Guardados de servicio 101 · 201 · 301',lugar:'Pisos 1° a 3°'},
+ {id:'ESC',nom:'Escalera',lugar:'Todos los pisos'},
+ {id:'ASC',nom:'Ascensor',lugar:'Todos los pisos'},
+ {id:'P4-HALL',nom:'Hall 4° piso',lugar:'4° piso'},
+ {id:'P4-SUM',nom:'SUM (ex gimnasio)',lugar:'4° piso'},
+ {id:'P4-CON',nom:'Consultorios (ex SPA)',lugar:'4° piso'},
+ {id:'P4-BAN',nom:'Baños damas y caballeros',lugar:'4° piso'},
+ {id:'P4-TER',nom:'Terraza',lugar:'4° piso'},
+ {id:'SS-COC',nom:'Cocina y cámara de frío',lugar:'Subsuelo'},
+ {id:'SS-LAV',nom:'Lavadero',lugar:'Subsuelo'},
+ {id:'SS-VES',nom:'Vestuarios y baños del personal',lugar:'Subsuelo'},
+ {id:'SS-ENF',nom:'Enfermería',lugar:'Subsuelo'},
+ {id:'SS-MAQ',nom:'Salas de máquinas, bombeo y tanques',lugar:'Subsuelo y azotea'}];
+
+// Basado en la Planilla 3 de Oasis (Luz, Canilla/baño, Inodoro, Puerta/cerradura, Ventana, Piso, Pared/humedad, Cama/mueble), ampliado
+const ITEMS_HAB=[
+ ['Electricidad',['Luz del dormitorio','Luz del baño','Enchufes','Velador / luz de lectura','Timbre / llamador']],
+ ['Agua y baño',['Canilla del lavatorio','Ducha / bañera','Inodoro y depósito','Desagües (no tapados)','Agua caliente','Agarraderas del baño']],
+ ['Aberturas',['Puerta y cerradura (TTLock, batería)','Puerta del baño','Ventana / persiana','Cortina / cortinero']],
+ ['Paredes, piso y techo',['Piso','Paredes / humedad','Techo / manchas','Pintura']],
+ ['Muebles y equipamiento',['Cama / colchón','Mesas de luz','Placard y cajones','Silla / sillón','Calefacción / aire','TV / control']]];
+const ITEMS_COM=[
+ ['General',['Luces','Luces de emergencia','Enchufes','Puertas y cerraduras','Ventanas / vidrios','Piso','Paredes / humedad','Techo','Mobiliario','Agua / canillas / desagües','Calefacción / aire','Matafuegos (carga vigente)']]];
+const PRIO=['Urgente','Esta semana','Puede esperar'];
+const pIdx=p=>{const i=PRIO.indexOf(p);return i<0?3:i};
+const GEST=['Pendiente','En proceso','Consultar con Gabriel','Resuelto'];
+const COL={sin:['var(--mute)','var(--idle)','Sin revisar'],ok:['var(--ok)','var(--okb)','Todo bien'],rev:['var(--warn)','var(--warnb)','Revisar'],rot:['var(--bad)','var(--badb)','Algo roto']};
+
+/* ---------- Datos (base de Alquimia) ---------- */
+let S={rev:{},arr:[]};
+async function cargar(){
+ const [r,a]=await Promise.all([
+  sb.from('mant_revisiones').select('fecha,lugar,datos,actualizado_nombre,actualizado_en').order('fecha').limit(5000),
+  sb.from('mant_arreglos').select('*').order('alta').limit(5000)]);
+ if(r.error)throw r.error;if(a.error)throw a.error;
+ const rev={};r.data.forEach(x=>(rev[x.fecha]??={})[x.lugar]={...x.datos,quien:x.actualizado_nombre||'',t:Date.parse(x.actualizado_en)});
+ S.rev=rev;
+ S.arr=a.data.map(x=>({k:x.id,lugar:x.lugar,item:x.item,v:x.v,det:x.det||'',prio:x.prio||'',alta:x.alta,gest:x.gest,res:x.res||'',quien:x.actualizado_nombre||''}));
+}
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=f=>f?f.split('-').reverse().join('/'):'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fecha=$('fecha'),resp=$('resp');
+fecha.value=hoy();
+const esHab=id=>/^\d/.test(id);
+const nombre=id=>esHab(id)?'Hab. '+id:COMUNES.find(c=>c.id===id).nom;
+const grupos=id=>esHab(id)?ITEMS_HAB:ITEMS_COM;
+// última revisión de un lugar, hasta la fecha elegida
+const ultima=id=>{const f=Object.keys(S.rev).filter(f=>f<=fecha.value&&S.rev[f][id]).sort().pop();return f?{f,...S.rev[f][id]}:null};
+const status=id=>{const r=ultima(id);if(!r)return'sin';const v=Object.values(r.est||{});return v.includes('X')?'rot':v.includes('R')?'rev':'ok'};
+const abiertos=()=>S.arr.filter(a=>a.gest!=='Resuelto');
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('v');setTimeout(()=>t.classList.remove('v'),2000)};
+
+/* ---------- Pestañas ---------- */
+const TABS=[['p1','1° piso'],['p2','2° piso'],['p3','3° piso'],['com','Espacios comunes'],['arr','Arreglos'],['res','Resumen']];
+let tab=TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'p1';
+
+/* ---------- Plano de la planta 1° a 3° (girada: frente a la izquierda) ---------- */
+const GEO={
+ '02':{d:[0,0,6,3.2],b:[6,0,2.9,1.9]},
+ '04':{d:[0,3.4,4.9,3.15],b:[4.9,3.4,2.7,1.55]},
+ '06':{d:[0,6.75,4.65,3.25],b:[4.65,8.45,2.7,1.55]},
+ '08':{d:[18.2,0,5.5,3.2],b:[15.3,0,2.9,1.9]},
+ '10':{d:[19.7,3.4,4,3.15],b:[17.1,3.4,2.6,1.55]},
+ '12':{d:[17.8,6.75,5.9,3.25],b:[12.3,8.1,5.5,1.9]}};
+function plano(p){
+ const rooms=HABS.map(h=>{const id=p+h.n,g=GEO[h.n],st=status(id),[c,cb,l]=COL[st];
+  const [x,y,w,hh]=g.d,[bx,by,bw,bh]=g.b,nAb=abiertos().filter(a=>a.lugar===id).length;
+  return `<g class="rm" data-room="${id}" tabindex="0" role="button" aria-label="Habitación ${id}, ${l}">
+   <rect class="d" x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${cb}" opacity=".75"/>
+   <rect class="d" x="${x}" y="${y}" width="${w}" height="${hh}" fill="${cb}"/>
+   <rect x="${x}" y="${y}" width=".28" height="${hh}" fill="${c}"/>
+   <text x="${x+w/2}" y="${y+hh/2-.15}" text-anchor="middle" font-size="1.05" font-weight="600">${id}</text>
+   <text x="${x+w/2}" y="${y+hh/2+.75}" text-anchor="middle" font-size=".5" opacity=".8">${nAb?nAb+' arreglo'+(nAb>1?'s':''):h.tipo}</text>
+   <text x="${bx+bw/2}" y="${by+bh/2+.18}" text-anchor="middle" font-size=".45" opacity=".7">baño</text></g>`}).join('');
+ return `<svg viewBox="-.3 -.3 24.3 10.6" role="img" aria-label="Plano del ${p}° piso">
+  <rect x="0" y="0" width="23.7" height="10" fill="none" stroke="var(--line)" stroke-width=".08"/>
+  <rect x="8.9" y="0" width="5.5" height="3.3" fill="none" stroke="var(--line)" stroke-width=".05" stroke-dasharray=".2 .2"/>
+  <text x="11.65" y="1.8" text-anchor="middle" font-size=".5" opacity=".55">patio</text>
+  <rect x="8.9" y="5.6" width="4.4" height="2.1" fill="var(--idle)"/>
+  <text x="11.1" y="6.8" text-anchor="middle" font-size=".5" opacity=".7">escalera · ascensor</text>
+  <rect x="8.9" y="7.7" width="2.5" height="2.3" fill="var(--idle)"/>
+  <text x="10.15" y="8.9" text-anchor="middle" font-size=".42" opacity=".7">guardado ${p}01</text>
+  <text x="11.65" y="4.6" text-anchor="middle" font-size=".55" opacity=".6">pasillo</text>
+  ${rooms}</svg>`}
+
+const leyenda=`<div class="leg">${Object.values(COL).map(([c,,l])=>`<span style="--c:${c}">${l}</span>`).join('')}</div>`;
+function cards(ids){return ids.map(id=>{const st=status(id),[c,cb,l]=COL[st],r=ultima(id),nAb=abiertos().filter(a=>a.lugar===id).length;
+ const x=esHab(id)?(h=>({corto:id,nom:`${h.tipo} · ${h.camas} cama${h.camas>1?'s':''} · ${h.m2} m²`}))(HABS.find(h=>h.n===id.slice(1))):(c=>({corto:'',nom:c.nom+' — '+c.lugar}))(COMUNES.find(c=>c.id===id));
+ const det=r?`Revisada ${fmt(r.f)}${r.quien?' · '+r.quien:''}${nAb?' · '+nAb+' arreglo'+(nAb>1?'s':'')+' abierto'+(nAb>1?'s':''):''}`:'Sin revisión';
+ return `<button class="card" data-room="${esc(id)}" style="--c:${c};--cb:${cb}"><span class="n">${esc(x.corto)}</span><span class="t"><strong>${esc(x.nom)}</strong>${esc(det)}</span><span class="pill">${l}</span></button>`}).join('')}
+
+/* ---------- Vistas ---------- */
+function render(){
+ $('tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='arr'&&abiertos().length?' ('+abiertos().length+')':''}</button>`).join('');
+ const hab=PISOS.flatMap(p=>HABS.map(h=>p+h.n)),cnt=k=>hab.filter(i=>status(i)===k).length,ab=abiertos();
+ $('kpis').innerHTML=[[hab.length-cnt('sin'),'de 18 revisadas','#f5efe3'],[cnt('ok'),'todo bien','#9fd3ab'],[ab.filter(a=>a.v==='R').length,'para revisar','#e7b45c'],[ab.filter(a=>a.v==='X').length,'rotos','#f08a7c']].map(([n,l,k])=>`<div style="--k:${k}"><b>${n}</b><span>${l}</span></div>`).join('');
+ const m=$('main');
+ if(tab[0]==='p'){const p=+tab[1];m.innerHTML=`<section class="sec">${leyenda}<div class="floor"><div class="plan">${plano(p)}<div class="cap">Planta del ${p}° piso según plano conforme a obra. Tocá una habitación para revisarla.</div></div><div class="cards">${cards(HABS.map(h=>p+h.n))}</div></div></section>`}
+ else if(tab==='com')m.innerHTML=`<section class="sec"><h2>Espacios comunes</h2>${leyenda}<div class="cards">${cards(COMUNES.map(c=>c.id))}</div></section>`;
+ else if(tab==='arr')arreglos(m);
+ else resumen(m);
+}
+
+let filtro='Abiertos';
+function arreglos(m){
+ const lista=S.arr.filter(a=>filtro==='Todos'||(filtro==='Abiertos'?a.gest!=='Resuelto':a.gest===filtro)).sort((a,b)=>pIdx(a.prio)-pIdx(b.prio)||(a.v==='X'?-1:1)||a.alta.localeCompare(b.alta));
+ m.innerHTML=`<section class="sec"><h2>Arreglos</h2>
+  <p class="note">Todo lo que se marca R o X en una revisión entra acá solo. Cambiá el estado a medida que se arregla.</p>
+  <div class="opts">${['Abiertos',...GEST,'Todos'].map(f=>`<button data-filtro="${f}" aria-pressed="${f===filtro}">${f}</button>`).join('')}</div>
+  ${lista.length?`<table class="tbl stack"><thead><tr><th>Lugar</th><th>Qué</th><th>Detalle</th><th>Prioridad</th><th>Desde</th><th>Estado</th></tr></thead><tbody>${lista.map(a=>`<tr>
+   <td>${esc(nombre(a.lugar))}</td>
+   <td><span class="tag" style="color:${a.v==='X'?'var(--bad)':'var(--warn)'}">${a.v==='X'?'Roto':'Revisar'}</span> · ${esc(a.item)}</td>
+   <td>${esc(a.det||'')}</td><td>${esc(a.prio||'Sin marcar')}</td>
+   <td>${fmt(a.alta)}${a.res?'<br>resuelto '+fmt(a.res):''}</td>
+   <td><select data-gest="${a.k}" aria-label="Estado del arreglo">${GEST.map(g=>`<option ${g===a.gest?'selected':''}>${g}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`:'<p class="note">No hay arreglos en esta lista.</p>'}
+ </section>`}
+
+function texto(){
+ const hab=PISOS.flatMap(p=>HABS.map(h=>p+h.n)),sin=hab.filter(i=>status(i)==='sin'),ab=abiertos().sort((a,b)=>pIdx(a.prio)-pIdx(b.prio));
+ let t=`*Alquimia · Mantenimiento*\nRevisión al ${fmt(fecha.value)}${resp.value?' · '+resp.value:''}\nHabitaciones revisadas: ${hab.length-sin.length} de ${hab.length}`;
+ if(sin.length)t+=`\nSin revisar: ${sin.join(', ')}`;
+ t+=ab.length?`\n\n*Arreglos abiertos (${ab.length}):*`:'\n\nSin arreglos abiertos.';
+ ab.forEach(a=>t+=`\n• ${nombre(a.lugar)} — ${a.item}: ${a.v==='X'?'ROTO':'revisar'}${a.det?' ('+a.det+')':''}${a.prio?' · '+a.prio:''}${a.gest!=='Pendiente'?' · '+a.gest:''}`);
+ return t}
+function resumen(m){
+ const t=texto(),fechas=Object.keys(S.rev).sort().reverse();
+ m.innerHTML=`<section class="sec"><h2>Resumen para mandar</h2>
+  <div class="row"><a href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="copiar">Copiar texto</button></div>
+  <pre class="res">${esc(t)}</pre>
+  <h3>Revisiones guardadas</h3>
+  ${fechas.length?`<table class="tbl stack"><thead><tr><th>Fecha</th><th>Lugares revisados</th><th>Quién</th></tr></thead><tbody>${fechas.map(f=>{const r=S.rev[f];return `<tr><td>${fmt(f)}</td><td>${Object.keys(r).length}</td><td>${esc([...new Set(Object.values(r).map(x=>x.quien).filter(Boolean))].join(', '))}</td></tr>`}).join('')}</tbody></table>`:'<p class="note">Todavía no hay revisiones guardadas.</p>'}
+  <p class="note">Los datos se guardan en la base de Alquimia y se ven desde cualquier celular o computadora con un usuario de mantenimiento.</p></section>`;
+ $('copiar').onclick=()=>navigator.clipboard.writeText(t).then(()=>toast('Copiado'),()=>toast('No se pudo copiar'));
+}
+
+/* ---------- Revisión de un lugar ---------- */
+let cur=null,d=null;
+function abrir(id){
+ cur=id;const prev=ultima(id);
+ const hoyRev=S.rev[fecha.value]?.[id];
+ d=JSON.parse(JSON.stringify(hoyRev||{est:{},det:{},prio:{},obs:''}));
+ d.prev=prev&&prev.f!==fecha.value?prev:null;
+ if(esHab(id)){const h=HABS.find(h=>h.n===id.slice(1));$('dtitle').innerHTML=`Habitación ${esc(id)}<small>${h.tipo} · ${h.camas} cama${h.camas>1?'s':''} · ${h.m2} m² · baño ${id[0]}${h.bano.replace('/','/'+id[0])}</small>`}
+ else{const c=COMUNES.find(c=>c.id===id);$('dtitle').innerHTML=`${esc(c.nom)}<small>${esc(c.lugar)}</small>`}
+ cuerpo();$('dlg').showModal();
+}
+function cuerpo(){
+ const lab={B:'bien',R:'revisar',X:'roto','-':'no aplica'};
+ const it=k=>{const v=d.est[k],pv=d.prev?.est?.[k],open=S.arr.find(a=>a.lugar===cur&&a.item===k&&a.gest!=='Resuelto');
+  return `<div class="it"><div class="seg"><span>${esc(k)}${open?`<br><span class="prev">Arreglo abierto desde ${fmt(open.alta)} · ${esc(open.gest)}</span>`:pv&&pv!=='B'&&pv!=='-'?`<br><span class="prev">La vez anterior: ${lab[pv]}</span>`:''}</span>${['B','R','X','-'].map(x=>`<button data-k="${esc(k)}" data-v="${x}" aria-pressed="${v===x}" aria-label="${esc(k)}: ${lab[x]}">${x==='-'?'—':x}</button>`).join('')}</div>
+  ${v==='R'||v==='X'?`<div class="det ${v==='X'?'x':''}"><input data-det="${esc(k)}" value="${esc(d.det[k]||'')}" placeholder="¿Qué pasa? Ej.: gotea, no prende, no cierra"><div class="opts">${PRIO.map(p=>`<button data-pk="${esc(k)}" data-p="${p}" aria-pressed="${d.prio[k]===p}">${p}</button>`).join('')}</div></div>`:''}</div>`};
+ $('dbody').innerHTML=`<p class="note" style="margin:12px 0 0">B = bien · R = revisar / atender · X = roto / fuera de servicio · — = no aplica</p>
+  ${grupos(cur).map(([t,its],gi)=>`<div class="grp"><h3>${t}<button data-allb="${gi}">Todo bien</button></h3>${its.map(it).join('')}</div>`).join('')}
+  <div class="grp"><h3>Observaciones</h3><textarea id="obs" placeholder="Algo más para avisar">${esc(d.obs)}</textarea></div>
+  ${d.prev?`<p class="note">Última revisión anterior: ${fmt(d.prev.f)}${d.prev.quien?' por '+esc(d.prev.quien):''}.</p>`:''}`;
+}
+const leerInputs=()=>{d.obs=$('obs').value;document.querySelectorAll('[data-det]').forEach(i=>d.det[i.dataset.det]=i.value)};
+$('dbody').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;leerInputs();
+ if(b.dataset.v){const k=b.dataset.k;d.est[k]=d.est[k]===b.dataset.v?undefined:b.dataset.v}
+ else if(b.dataset.p)d.prio[b.dataset.pk]=b.dataset.p;
+ else if(b.dataset.allb)grupos(cur)[+b.dataset.allb][1].forEach(k=>{if(!d.est[k])d.est[k]='B'});
+ else return;
+ const y=$('dbody').parentElement.scrollTop;cuerpo();$('dbody').parentElement.scrollTop=y;
+});
+$('guardar').onclick=async()=>{
+ leerInputs();
+ const todos=grupos(cur).flatMap(g=>g[1]),falt=todos.filter(k=>!d.est[k]);
+ if(falt.length&&!d._aviso){d._aviso=true;toast(`Faltan ${falt.length} ítems sin marcar. Tocá Guardar de nuevo para guardar igual.`);return}
+ const f=fecha.value,lugar=cur;
+ const reg={est:{},det:{},prio:{},obs:d.obs.trim()};
+ todos.forEach(k=>{if(d.est[k]){reg.est[k]=d.est[k];if(d.det[k])reg.det[k]=d.det[k].trim();if(d.prio[k])reg.prio[k]=d.prio[k]}});
+ $('guardar').disabled=true;
+ try{
+  const r=await sb.from('mant_revisiones').upsert({fecha:f,lugar,datos:reg},{onConflict:'fecha,lugar'});if(r.error)throw r.error;
+  // pasar a la lista de arreglos
+  for(const [k,v] of Object.entries(reg.est)){
+   const a=S.arr.find(a=>a.lugar===lugar&&a.item===k&&a.gest!=='Resuelto');let q=null;
+   if(v==='R'||v==='X')q=a?sb.from('mant_arreglos').update({v,det:reg.det[k]||a.det,prio:reg.prio[k]||a.prio}).eq('id',a.k)
+     :sb.from('mant_arreglos').insert({lugar,item:k,v,det:reg.det[k]||'',prio:reg.prio[k]||'',alta:f});
+   else if(v==='B'&&a)q=sb.from('mant_arreglos').update({gest:'Resuelto',res:f}).eq('id',a.k);
+   if(q){const x=await q;if(x.error)throw x.error}
+  }
+  await cargar();
+ }catch(e){$('guardar').disabled=false;toast('No se guardó: '+errTxt(e));return}
+ $('guardar').disabled=false;$('dlg').close();render();toast('Revisión de '+nombre(lugar)+' guardada');
+};
+$('cerrar').onclick=$('cancelar').onclick=()=>$('dlg').close();
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;history.replaceState(null,'','#'+tab);render();return}
+ const f=e.target.closest('[data-filtro]');if(f){filtro=f.dataset.filtro;render();return}
+ const r=e.target.closest('[data-room]');if(r&&!e.target.closest('dialog'))abrir(r.dataset.room);
+});
+document.addEventListener('change',async e=>{const s=e.target.dataset?.gest;if(!s)return;const g=e.target.value;const {error}=await sb.from('mant_arreglos').update({gest:g,res:g==='Resuelto'?hoy():null}).eq('id',s);if(error){toast('No se guardó: '+errTxt(error));render();return}try{await cargar()}catch(x){}render();toast('Arreglo: '+g)});
+document.addEventListener('keydown',e=>{const r=e.target.closest?.('g[data-room]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrir(r.dataset.room)}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)){tab=h;render()}});
+
+/* ---------- Conexión con la base de Alquimia (Supabase) ---------- */
+const SB_URL='https://qkqgjsampoytzdinodhi.supabase.co',SB_KEY='sb_publishable_t4V92kTNe0BY2ilSpgavgA_g9VfbLGL';
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+let PERFIL=null;
+const errTxt=e=>{const m=(e&&(e.message||e.error_description))||String(e);if(/JWT|session|token|expired/i.test(m))return'la sesión venció, volvé a entrar';if(/row-level security|permission denied|violates row/i.test(m))return'tu usuario no tiene permiso para esto';if(/Failed to fetch|NetworkError|Load failed/i.test(m))return'no hay conexión a internet';return m};
+function verLogin(msg,ok){$('app').hidden=true;$('login').hidden=false;$('lmsg').textContent=msg||'';$('lmsg').className=ok?'ok':'';$('lbtn').disabled=false}
+async function entrar(session){
+ verLogin('Cargando…',true);$('lform').hidden=true;
+ const {data:p,error}=await sb.from('perfiles').select('*').eq('id',session.user.id).maybeSingle();
+ if(error){$('lform').hidden=false;return verLogin('No se pudo conectar: '+errTxt(error))}
+ if(!p||!p.activo){$('lform').hidden=false;return verLogin('Tu usuario ('+session.user.email+') todavía no está habilitado. Pedile a la administración que lo active.')}
+ if(!(p.rol==='Mantenimiento'||p.rol==='Administración'||p.es_admin)){try{await sb.auth.signOut()}catch(e){}$('lform').hidden=false;return verLogin('Este acceso es solo para el personal de mantenimiento. Tu usuario tiene otro rol.')}
+ PERFIL=p;resp.value=p.nombre||p.email;resp.readOnly=true;
+ try{await cargar()}catch(e){$('lform').hidden=false;return verLogin('No se pudieron cargar los datos: '+errTxt(e))}
+ $('login').hidden=true;$('lform').hidden=false;$('app').hidden=false;render();
+}
+$('lform').addEventListener('submit',async e=>{e.preventDefault();$('lbtn').disabled=true;verLogin('Ingresando…',true);
+ const {data,error}=await sb.auth.signInWithPassword({email:$('lmail').value.trim(),password:$('lpass').value});
+ if(error)return verLogin(/invalid/i.test(error.message)?'Correo o contraseña incorrectos':errTxt(error));
+ $('lpass').value='';entrar(data.session)});
+$('salir').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}location.reload()};
+async function refrescar(){if(!PERFIL||$('dlg').open)return;try{await cargar();render()}catch(e){}}
+setInterval(refrescar,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refrescar()});
+fecha.onchange=render;
+
+sb.auth.getSession().then(({data})=>data.session?entrar(data.session):verLogin());
+
+}
+</script>
+</body>
+</html>
