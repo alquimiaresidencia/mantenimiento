@@ -162,13 +162,13 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 {
 /* ---------- Edificio (plano conforme a obra y planilla de locales) ---------- */
 const HABS=[
- {n:'06',tipo:'Individual',camas:1,m2:'15,03',bano:'07'},
- {n:'04',tipo:'Individual',camas:1,m2:'15,30',bano:'05'},
- {n:'02',tipo:'Compartida',camas:2,m2:'18,90',bano:'03'},
- {n:'08',tipo:'Compartida',camas:2,m2:'27,41',bano:'09'},
+ {n:'12',tipo:'Individual',camas:1,m2:'18,60',bano:'13/14'},
  {n:'10',tipo:'Individual',camas:1,m2:'12,55',bano:'11'},
- {n:'12',tipo:'Compartida',camas:2,m2:'18,60',bano:'13/14'}];
-// n = posición en el plano conforme a obra (02…12); el número real sale de num(): 101 = pos. 06, 102 = 04, 103 = 02, 104 = 08, 105 = 10, 106 = 12
+ {n:'08',tipo:'Compartida',camas:2,m2:'27,41',bano:'09'},
+ {n:'02',tipo:'Compartida',camas:2,m2:'18,90',bano:'03'},
+ {n:'04',tipo:'Individual',camas:1,m2:'15,30',bano:'05'},
+ {n:'06',tipo:'Individual',camas:1,m2:'15,03',bano:'07'}];
+// n = posición en el plano conforme a obra (02…12); el número real sale de num(): 101 = pos. 12, 102 = 10, 103 = 08, 104 = 02, 105 = 04, 106 = 06
 const PISOS=[1,2,3];
 // Numeración real: 1° piso 101–106, 2° piso 207–212, 3° piso 313–318 (en el orden del plano)
 const num=(p,h)=>String(p*100+(p-1)*6+HABS.indexOf(h)+1);
