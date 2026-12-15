@@ -220,7 +220,7 @@ async function cargar(){
  if(r.error)throw r.error;if(a.error)throw a.error;
  const rev={};r.data.forEach(x=>(rev[x.fecha]??={})[x.lugar]={...x.datos,quien:x.actualizado_nombre||'',t:Date.parse(x.actualizado_en)});
  S.rev=rev;
- S.arr=a.data.map(x=>({k:x.id,lugar:x.lugar,item:x.item,v:x.v,det:x.det||'',prio:x.prio||'',alta:x.alta,gest:x.gest,res:x.res||'',quien:x.actualizado_nombre||''}));
+ S.arr=a.data.map(x=>({k:x.id,lugar:x.lugar,item:x.item,v:x.v,det:x.det||'',prio:x.prio||'',alta:x.alta,gest:x.gest,res:x.res||'',quien:x.actualizado_nombre||'',origen:x.origen||''}));
 }
 const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmt=f=>f?f.split('-').reverse().join('/'):'';
@@ -297,7 +297,7 @@ function arreglos(m){
   ${lista.length?`<table class="tbl stack"><thead><tr><th>Lugar</th><th>Qué</th><th>Detalle</th><th>Prioridad</th><th>Desde</th><th>Estado</th></tr></thead><tbody>${lista.map(a=>`<tr>
    <td>${esc(nombre(a.lugar))}</td>
    <td><span class="tag" style="color:${a.v==='X'?'var(--bad)':'var(--warn)'}">${a.v==='X'?'Roto':'Revisar'}</span> · ${esc(a.item)}</td>
-   <td>${esc(a.det||'')}</td><td>${esc(a.prio||'Sin marcar')}</td>
+   <td>${esc(a.det||'')}${a.origen?`<br><span class="note">Reportó: ${esc(a.origen)}</span>`:''}</td><td>${esc(a.prio||'Sin marcar')}</td>
    <td>${fmt(a.alta)}${a.res?'<br>resuelto '+fmt(a.res):''}</td>
    <td><select data-gest="${a.k}" aria-label="Estado del arreglo">${GEST.map(g=>`<option ${g===a.gest?'selected':''}>${g}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`:'<p class="note">No hay arreglos en esta lista.</p>'}
  </section>`}
