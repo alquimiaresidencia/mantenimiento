@@ -172,7 +172,9 @@ const HABS=[
 const PISOS=[1,2,3];
 // Numeración real: 1° piso 101–106, 2° piso 207–212, 3° piso 313–318 (en el orden del plano)
 const num=(p,h)=>String(p*100+(p-1)*6+HABS.indexOf(h)+1);
-const habDe=id=>{const n=+id,p=Math.floor(n/100);return HABS[n-p*100-(p-1)*6-1]};
+// La primera habitación de cada piso es individual en el 1° (101) y compartida en el 2° y 3° (207, 313)
+const DIF={'207':{tipo:'Compartida',camas:2},'313':{tipo:'Compartida',camas:2}};
+const habDe=id=>{const n=+id,p=Math.floor(n/100);return {...HABS[n-p*100-(p-1)*6-1],...(DIF[id]||{})}};
 const COMUNES=[
  {id:'PB-REC',nom:'Recepción',lugar:'Planta baja'},
  {id:'PB-COM',nom:'Comedor (ex restaurante)',lugar:'Planta baja'},
@@ -255,7 +257,7 @@ function plano(p){
    <rect class="d" x="${x}" y="${y}" width="${w}" height="${hh}" fill="${cb}"/>
    <rect x="${x}" y="${y}" width=".28" height="${hh}" fill="${c}"/>
    <text x="${x+w/2}" y="${y+hh/2-.15}" text-anchor="middle" font-size="1.05" font-weight="600">${id}</text>
-   <text x="${x+w/2}" y="${y+hh/2+.75}" text-anchor="middle" font-size=".5" opacity=".8">${nAb?nAb+' arreglo'+(nAb>1?'s':''):h.tipo}</text>
+   <text x="${x+w/2}" y="${y+hh/2+.75}" text-anchor="middle" font-size=".5" opacity=".8">${nAb?nAb+' arreglo'+(nAb>1?'s':''):habDe(id).tipo}</text>
    <text x="${bx+bw/2}" y="${by+bh/2+.18}" text-anchor="middle" font-size=".45" opacity=".7">baño</text></g>`}).join('');
  return `<svg viewBox="-.3 -.3 24.3 10.6" role="img" aria-label="Plano del ${p}° piso">
   <rect x="0" y="0" width="23.7" height="10" fill="none" stroke="var(--line)" stroke-width=".08"/>
